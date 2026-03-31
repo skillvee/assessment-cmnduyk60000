@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Experiment {
+  id          String   @id
+  name        String
+  status      String
+  startTime   DateTime
+  endTime     DateTime?
+  metrics     Metric[]
+}
+
+model Metric {
+  id           Int      @id @default(autoincrement())
+  experimentId String
+  name         String   // e.g., "MSI", "TTS"
+  value        Float
+  variance     Float
+  experiment   Experiment @relation(fields: [experimentId], references: [id])
+}
